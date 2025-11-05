@@ -17,6 +17,9 @@ type Config struct {
 
 	Host       string `mapstructre:"HOST"`
 	ServerPort string `mapstructure:"SERVER_PORT"`
+
+
+	RedisHost   string `mapstructure:"REDIS_PORT"`
 }
 
 var envs = []string{
@@ -46,3 +49,4 @@ func LoadConfig() (Config, error) {
 	return config, nil
 
 }
+
