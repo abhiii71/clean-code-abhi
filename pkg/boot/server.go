@@ -15,6 +15,8 @@ type ServerHttp struct {
 func NewServerHttp(userHandler userauth.Handler) *ServerHttp {
 	engine := gin.New()
 	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
+	
+	engine.Use(userauth.RateLimiterMiddleware())
 	userHandler.MountRoutes(engine)
 
 	return &ServerHttp{engine}
